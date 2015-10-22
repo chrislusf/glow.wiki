@@ -6,7 +6,7 @@ Glow make full use of Golang's channel feature.
 
 In local mode, data are fed into computation tasks by input channel(s), and output also via a channel to a new dataset. 
 
-In distributed mode, a group of tasks will run together in a server, pulling its own input dataset shards. Its output are streamed to local disk, which will be pulled by downstream tasks. But these piping work are not affecting the computation since the tasks only input and output via channels.
+In distributed mode, a group of tasks will run together in a server, pulling its own input dataset shards. Its output are streamed to local disk, which will be pulled by downstream tasks. But these plumbing work are hidden from the computation since the tasks only read from input and write to output via common go channels.
 
 # Architecture in distributed mode
 
