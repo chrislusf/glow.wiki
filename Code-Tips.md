@@ -18,13 +18,15 @@ It's totally fine to use the struct.
   ratingChan := make(chan Rating)
 
   f := flow.New()
-  prod := f.Channel(productChan).Map(func (p Product) (int, Product){
+  prod := f.Channel(productChan).Map(func(p Product) (int, Product){
     return p.Id, p
   })
-  rating := f.Channel(ratingChan).Map(func (r Rating) (int, Rating){
+  rating := f.Channel(ratingChan).Map(func(r Rating) (int, Rating){
     return r.ProductId, r
   })
-  prod.Join(rating)....
+  prod.Join(rating).Map(func(id int, p Product, r Rating) {
+    ...
+  })
 
 
 
