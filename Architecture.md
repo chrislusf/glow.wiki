@@ -2,7 +2,7 @@
 
 In a glow program, datasets are linked together by computation steps. Each dataset can be partitioned into dataset shards. Each computation step can also be partitioned into computation tasks.
 
-Glow make full use of Golang's channel feature.
+Glow makes full use of Golang's channel feature.
 
 In local mode, data are fed into computation tasks by input channel(s), and output also via a channel to a new dataset. 
 
