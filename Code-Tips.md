@@ -31,3 +31,12 @@ It's totally fine to use the struct.
 
 
 ```
+
+# Standalone Mode vs Distributed Mode
+
+In many other frameworks, the standalone mode is mostly for learning or debugging, not for real production usage.
+
+With Glow, the standalone mode runs efficiently with Golang's idiomatic goroutines and channels, and skips unnecessary steps, e.g., serializing/deserializing, network hops, complicated scheduling, etc. It's possible that the standalone mode may actually be faster than the distributed mode with 2~3 nodes.
+
+In many cases, your data is not that large, really! I would recommend just start with Glow's standalone mode. At least it's easier to debug and analyze performance.
+
