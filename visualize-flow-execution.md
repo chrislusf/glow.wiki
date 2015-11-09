@@ -25,6 +25,8 @@ Each dataset shard is named as [datasetName][datasetNumber]_[shardId], for examp
 
 The shown datasets are actually written to disks. The datasets not written to disks are skipped.
 
+# How does Glow optimize flow execution DAG?
+
 Glow only writes dataset to disk in 2 cases:
 
 1. One task produces output for multiple tasks.
