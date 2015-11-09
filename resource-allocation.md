@@ -38,7 +38,7 @@ So the architecture is:
 
 Driver program adds tasks to the market as demands. And a supplier add agents to the market, fetched from Master.
 
-Currently supplier get agents from master. The agents are priced as totalBid/numberOfTaskGroups. This area could need some more tweaking later.
+Currently supplier gets agents from master. The agents are priced as totalBid/numberOfTaskGroups. This area could need some more tweaking later.
 
 # Fetch resources from Glow master
 
