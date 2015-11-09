@@ -3,8 +3,9 @@
 * [[Glow Architecture | architecture]]
 * [[Full cycle of a flow execution | flow execution]]
 
-# Setup
+# Glow distributed system
 * [[ Setup Glow master and agents | setup master and agents ]]
+* [[ Resource Allocation | resource allocation ]]
 
 # Developing Glow Applications
 * [[Common Glow Code Structure | common code structure]]
