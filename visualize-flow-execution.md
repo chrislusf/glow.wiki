@@ -32,6 +32,6 @@ Glow only writes dataset to disk in 2 cases:
 1. One task produces output for multiple tasks.
 2. One task consumes outputs from multiple tasks.
 
-This would avoid any unnecessary delay or deadlock caused by waiting. For example, if one task produces outputs for task A and B. If task A runs fast, but task B runs slow, task A should just proceed. Task B can read the dataset later. If the dataset is kept in memory, at some point task A would need to slow down and wait for B. In some cases, task B may be waiting for resources taken by task A. If task A waits for B, deadlock would happen.
+This would avoid any unnecessary delay or deadlock caused by waiting. For example, if one task produces outputs for task A and B. If task A runs fast, but task B runs slow, task A should just proceed. Task B can read the dataset later. If the dataset is kept in memory, at some point task A would need to slow down and wait for B, which is not ideal at all. In special cases, task B may be waiting for resources taken by task A. If task A waits for B, deadlock would happen.
 
 
