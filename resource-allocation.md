@@ -20,11 +20,25 @@ To keep logic simple, Glow driver uses a market to match Supply(computing resour
 
 Continuous Double Auction Protocol (CDA) is to allocate the best possible resource to an arriving task and to prioritize tasks according to their score. When a Task Query object arrives at the market the protocol searches all available resource offers and returns the first occurrence of the ’best’ match, i.e. the cheapest or the fastest resource which satisfies the task’s constraints. Whenever a resource becomes available and there are several tasks waiting, the one with the highest score is processed first.
 
+## scoring task with resource
+
+Scores between a task group and a resource is currently calculated this way:
+```
+	cost := float64(1)
+	for _, input := range taskGroup.Inputs {
+		cost += get_shard_location(input).Distance(resourceLocation)
+	}
+	return float64(bid) / cost
+```
+
+# Market supplier connects driver with master
 So the architecture is:
 
-  > Driver adds tasks => CDA Market <= Fetcher adds resources from Master
+  > Driver => adds tasks => CDA Market <= Supplier adds resources <= Master
 
-Driver program adds tasks to the market as demands. And a fetcher goroutine supplies the market with agents fetched from Master.
+Driver program adds tasks to the market as demands. And a supplier add agents to the market, fetched from Master.
+
+Currently supplier get agents from master. The agents are priced as totalBid/numberOfTaskGroups. This area could need some more tweaking later.
 
 # Fetch resources from Glow master
 
