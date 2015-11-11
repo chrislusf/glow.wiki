@@ -39,3 +39,19 @@ ReduceByKey(), LocalReduceByKey() accept still the same kind of function as para
 ```
   func(Value, Value)Value  // Value is any user defined type
 ```
+
+# ReduceByUserDefinedKey()
+
+You may notice ReduceByKey() is using nil, which is a default lessThanFunc to compare keys. It will work when keys are integer, string, or float, but not work for user defined key type. ReduceByUserDefinedKey() is to customize lessThanFunc for user defined keys
+
+```
+func (d *Dataset) ReduceByUserDefinedKey(lessThanFunc interface{}, reducer interface{}) *Dataset {
+	return d.LocalSort(lessThanFunc).LocalReduceByKey(reducer).MergeSorted(lessThanFunc).LocalReduceByKey(reducer)
+}
+```
+
+Here are the function types:
+```
+  lessThanFunc: func(Key, Key) bool        // Key is any user defined type for key
+  reducer:      func(Value, Value) Value   // Value is any user defined type for value
+```
