@@ -21,7 +21,7 @@ When this reducer function runs, it takes 2 values of "Value" type, and returns 
 
 The initial value would be the zero value for type "Value".
 
-# ReduceByKey()
+# ReduceByKey(), LocalReduceByKey()
 Here are the actual ReduceByKey() source code:
 ```
 func (d *Dataset) ReduceByKey(f interface{}) *Dataset {
@@ -34,3 +34,8 @@ It will perform these steps:
 2. LocalReduceByKey() locally reduce Values from the same Key, into (Key, Value) pairs. Now the Key within each local dataset shard will be unique.
 3. MergeSorted() merges each locally sorted reduced results
 4. LocalReduceByKey() runs local reduce again, but this time there is only one dataset shard after the merge.
+
+ReduceByKey(), LocalReduceByKey() accept still the same kind of function as parameter:
+```
+  func(Value, Value)Value  // Value is any user defined type
+```
