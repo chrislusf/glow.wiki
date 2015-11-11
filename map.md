@@ -1,6 +1,6 @@
 Map() and Filter() are the very basic parts of MapReduce.
 
-In Glow, the input types are always user specified. Now we assume input types is Value, or <Key, Value>
+In Glow, the input types are always user specified. Now we assume input types is Value, or (Key, Value)
 
 # Filter()
 
