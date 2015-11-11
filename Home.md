@@ -17,6 +17,7 @@
 * [[Map()/Filter() | map]]
 * [[Reduce() | reduce]]
 * [[Sort() | sort]]
+* [[Partition() | partition]]
 * [[Join()/CoGroup() | join cogroup]]
 * [[Channel Inputs | channel inputs]]
 * [[Channel Outputs | channel outputs]]
