@@ -13,7 +13,7 @@ func (d *Dataset) Sort(f interface{}) (ret *Dataset) {
 	return d.LocalSort(f).MergeSorted(f)
 }
 ```
-Sort(), LocalSort(), MergeSorted() accept the same kind of function as parameter:
+Sort(), LocalSort(), MergeSorted() accept the same lessThanFunction as parameter:
 ```
   func(a Key, b Key)bool  // Key is any user defined type
 ```
