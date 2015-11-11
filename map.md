@@ -24,6 +24,8 @@ Normal function return:
  func(Key, leftValues, rightValues) (NewKeyType, NewValueType)  // invoke on outputs from CoJoin()
 ```
 
+On other frameworks, you can flatten outputs via flatMap(). In Glow, we can just use channels as a way to emit zero or multiple values from one value.
+
 Output through channel, 
 ```
  func(Value, chan NewValueType)
@@ -31,5 +33,4 @@ Output through channel,
  func(Key, Value, chan flow.KeyValue)  // flow.KeyValue is defined by Glow. Not user specified.
 ```
 
-On other frameworks, you can flatten outputs via flatMap(). In Glow, we can just use channels as a way to emit zero or multiple values from one value.
 
