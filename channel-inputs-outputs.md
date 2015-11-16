@@ -10,7 +10,7 @@ For example, we can have a web server front end, send inputs to the Glow cluster
 
 Or we can conditionally loop the flow until the outputs satisfy some specific condition.
 
-Since the driver program need to handle inputs and outputs, and the task executors do not need these part of code, you will need to follow the recommended code structure to put flow code into ```func init()``` and add a line of ```flow.Ready()``` to ensure the code is consistently initialized the same way on both the driver program and the executor program.
+Since the driver program need to handle inputs and outputs, and the task executors do not need these part of code, you will need to follow the [[recommended Glow Code Structure | common code structure]] to put flow code into ```func init()``` and add a line of ```flow.Ready()``` to ensure the code is consistently initialized the same way on both the driver program and the executor program.
 
 # Input Channel
 
