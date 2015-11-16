@@ -19,7 +19,6 @@
 * [[Sort() | sort]]
 * [[Partition() | partition]]
 * [[Join()/CoGroup()/GroupByKey() | join cogroup groupbykey]]
-* [[Channel Inputs | channel inputs]]
-* [[Channel Outputs | channel outputs]]
+* [[Channel Inputs Outputs| channel inputs outputs]]
 
 
