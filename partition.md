@@ -22,6 +22,24 @@ func (d *Dataset) Partition(shard int) *Dataset {
 	return ret
 }
 ```
+# Example
+```
+	flow.New().TextFile(
+		"/etc/hosts", 7,
+	).Partition(
+		2,
+	).Map(func(line string) string {
+		return line
+	}).Sort(func(a string, b string) bool {
+		if strings.Compare(a, b) < 0 {
+			return true
+		}
+		return false
+	}).Map(func(line string) {
+		println(line)
+	}).Run()
+```
+![Glow PartitionAndSort](https://raw.githubusercontent.com/chrislusf/glow_examples/master/word_count/testPartitionAndSort.png)
 
 # Partition is a costly operation
 Partition is costly since it moves all the data across network. It's also used in Join(), CoJoin(). So only partition when absolutely necessary.
