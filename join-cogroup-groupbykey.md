@@ -21,5 +21,43 @@ func (d *Dataset) Join(other *Dataset) *Dataset {
 }
 ```
 
+# Example
+```
+	reg, err := regexp.Compile("[^A-Za-z0-9]+")
+	if err != nil {
+		panic(err)
+	}
+	tokenizer := func(line string, ch chan string) {
+		line = reg.ReplaceAllString(line, "-")
+		for _, token := range strings.Split(line, "-") {
+			ch <- strings.ToLower(token)
+		}
+	}
+	f1 := flow.New()
+	leftWords := f1.TextFile(
+		"/etc/passwd", 3,
+	).Map(tokenizer).Map(func(t string) (string, int) {
+		return t, 1
+	}).Sort(nil).LocalReduceByKey(func(x, y int) int {
+		return x + y
+	})
+
+	rightWords := f1.TextFile(
+		"word_count.go", 3,
+	).Map(tokenizer).Map(func(t string) (string, int) {
+		return t, 1
+	}).Sort(nil).LocalReduceByKey(func(x, y int) int {
+		return x + y
+	})
+
+	leftWords.Join(rightWords).Map(func(key string, left, right int) {
+		println(key, ":", left, ":", right)
+	}).Run()
+
+```
+
+![Glow Join](https://raw.githubusercontent.com/chrislusf/glow_examples/master/word_count/testJoin.png)
+
+
 ### Note:
 Current implementation use default sorting, which can compare keys of int, string, float. Let me know if you need some special comparator.
