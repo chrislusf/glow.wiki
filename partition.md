@@ -39,7 +39,7 @@ func (d *Dataset) Partition(shard int) *Dataset {
 		println(line)
 	}).Run()
 ```
-![Glow PartitionAndSort](https://raw.githubusercontent.com/chrislusf/glow_examples/master/word_count/testPartitionAndSort.png)
+![Glow PartitionAndSort](https://raw.githubusercontent.com/chrislusf/glow/master/examples/word_count/testPartitionAndSort.png)
 
 # Partition is a costly operation
 Partition is costly since it moves all the data across network. It's also used in Join(), CoJoin(). So only partition when absolutely necessary.
