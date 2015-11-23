@@ -55,4 +55,4 @@ Output through channel,
 		println("count:", x)
 	}).Run()
 ```
-![Glow BasicMapReduce](https://raw.githubusercontent.com/chrislusf/glow_examples/master/word_count/testBasicMapReduce.png)
+![Glow BasicMapReduce](https://raw.githubusercontent.com/chrislusf/glow/master/examples/word_count/testBasicMapReduce.png)
