@@ -40,4 +40,4 @@ If the Key is kind of integer, string or float, the function parameter can be ju
 		println(line)
 	}).Run()
 ```
-![Glow PartitionAndSort](https://raw.githubusercontent.com/chrislusf/glow_examples/master/word_count/testPartitionAndSort.png)
+![Glow PartitionAndSort](https://raw.githubusercontent.com/chrislusf/glow/master/examples/word_count/testPartitionAndSort.png)
