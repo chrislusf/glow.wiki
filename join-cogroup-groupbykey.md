@@ -56,7 +56,7 @@ func (d *Dataset) Join(other *Dataset) *Dataset {
 
 ```
 
-![Glow Join](https://raw.githubusercontent.com/chrislusf/glow_examples/master/word_count/testJoin.png)
+![Glow Join](https://raw.githubusercontent.com/chrislusf/glow/master/examples/word_count/testJoin.png)
 
 
 ### Note:
