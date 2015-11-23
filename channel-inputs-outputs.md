@@ -59,4 +59,4 @@ e.g., if the dataset has [CustomizedKey, CustomizedValue], the output channel ty
 	source.AddOutput(outInt)
 ```
 
-![Glow InputOutputChannels](https://raw.githubusercontent.com/chrislusf/glow_examples/master/word_count/testInputOutputChannels.png)
+![Glow InputOutputChannels](https://raw.githubusercontent.com/chrislusf/glow/master/examples/word_count/testInputOutputChannels.png)
