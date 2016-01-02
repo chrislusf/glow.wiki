@@ -17,7 +17,7 @@ You can also generate the graph into png format, etc.
 
 Take this graph as an exemple:
 
-![Glow Hello World Execution Plan](https://raw.githubusercontent.com/chrislusf/glow/master/etc/helloworld.png)
+![Glow Hello World Execution Plan](https://raw.githubusercontent.com/chrislusf/glow.wiki/master/images/helloworld.png)
 
 The Source0, Filter1, Map2, Map3, LocalReduce4, MergeReduce5 are actual computation steps. If a step is split into multiple shards, each task is named as [stepName][stepNumber]_[shardId]_[totalShards], for example: LocalReduce4_1_3 means the step is called LocalReduce4, shardId is 1, and total number of shards is 3.
 
