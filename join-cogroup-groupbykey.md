@@ -60,4 +60,4 @@ func (d *Dataset) Join(other *Dataset) *Dataset {
 
 
 ### Note:
-Current implementation use default sorting, which can compare keys of int, string, float. Let me know if you need some special comparator.
+Current implementation use default sorting, which can compare keys of int, string, float, and time.Time. Let me know if you need some special comparator.
