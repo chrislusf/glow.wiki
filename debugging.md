@@ -1,5 +1,7 @@
 Debugging is a little bit different. Let's analyze an actual user issue: https://github.com/chrislusf/glow/issues/36
 
+## Example code
+
 The code is here:
 
 ```
@@ -106,6 +108,8 @@ func main() {
 
 The user has tried very hard to debug, but not much clue besides just printed out the messages and saw the ReduceByKey() function is not working. Here is how I found out the issue here.
 
+## How did I debug this issue
+
 I started the program in standalone mode. Do not try the distributed mode. Always make sure the code works in standalone mode first!
 
 Well, it did hang. So I ctrl+C the program, this is part of the output:
@@ -150,7 +154,7 @@ This showed all the steps a flow has, and how much time, processed bytes for eac
 
 This shows the "step:LocalSort3" is not started! Now what?
 
-Let's do a "kill -3" for the program. It's a long output. From it, the map function looks suspicious. It is still running. But it just processes one element and continue to the next. Why it is stuck?
+Let's do a "kill -3" for the program. It's a long output. From it, the map function looks suspicious. It somehow is still running! But it just processes one element and continue to the next. Why is it stuck?
 
 ```
 goroutine 23 [chan receive]:
@@ -175,3 +179,8 @@ OK. Let's go to glow/flow/dataset_map.go:27
 It's waiting for the input channel to close! Hmm, wait, the flow's input is provided by the user. Let's check whether the input channel is closed? 
 
 That's right: the "chIn" channel is not closed.
+
+
+## Common Problems
+
+Hanging is actually one of the common problems. Always make sure the input channel is closed. Sorting is a blocking step. And Reduce() function needs to sort the elements first before the reducing action.
