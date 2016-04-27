@@ -26,3 +26,20 @@ This is useful when you already know where to fetch data. For example, you may k
 ```
 
 ## Pushed through Go channel
+
+```
+  import "github.com/colinmarc/hdfs"
+  ...
+  var outFiles chan os.FileInfo
+  go func(){
+    client, _ := hdfs.New("namenode:8020")
+    file, err := client.Open("/_test/fulldir3")
+    res, err := file.Readdir(0)
+    for _, entry := range res{
+        outFiles <- entry
+    }
+    close(outFiles)
+  }()
+  flow.New().Channel(outFiles)
+```
+
