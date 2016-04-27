@@ -43,3 +43,12 @@ This is useful when you already know where to fetch data. For example, you may k
   flow.New().Channel(outFiles)
 ```
 
+### Use Slice() ###
+Slice() is a convenient method using channel underneath.
+
+```
+// process each file in its own mapper process
+flow.New().Slice(
+    []string{"/foo/bar_1","/foo/bar_2","/foo/bar_3"},
+).Partition(3).Map(...)
+```
