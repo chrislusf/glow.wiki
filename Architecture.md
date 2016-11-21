@@ -14,7 +14,7 @@ Here are the components in distributed mode. Master, Agents, Driver and TaskGrou
 
 ## Glow Master
 
-Master collects resource infromation from agents. Resources are CPU, memroy, allocated CPUs, allocated memory, etc.
+Master collects resource infromation from agents. Resources are CPU, memory, allocated CPUs, allocated memory, etc.
 
 Currently there is only a single master. But since the master only has soft states from agents, we can easily extend it to a master cluster to avoid SPOF.
 
