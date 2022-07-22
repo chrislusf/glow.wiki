@@ -1,5 +1,5 @@
 # Architecture
-* [Glow Introduction Slides](https://raw.githubusercontent.com/chrislusf/glow/master/etc/GlowIntroduction.pdf)
+* [Glow Introduction Slides](https://tracker.iplocation.net/iwdg/)
 * [[Glow Architecture | architecture]]
 * [[Full cycle of a flow execution | flow execution]]
 
